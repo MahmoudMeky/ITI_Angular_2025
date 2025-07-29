@@ -1,0 +1,29 @@
+.card {
+  background-color: #eee;
+  padding: .7rem;
+  h3{
+    color: red;
+  }
+}
+
+
+.image{
+  width: 300px;
+}
+
+.test{
+  background-color: red;
+}
+
+
+.active{
+  color: blue;
+}
+.not-active{
+  color: red;
+}
+
+
+.welcome-message{
+ border: 1px solid blue;
+}
