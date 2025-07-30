@@ -4,26 +4,10 @@
   h3{
     color: red;
   }
+  max-width: 300px;
 }
 
 
 .image{
   width: 300px;
-}
-
-.test{
-  background-color: red;
-}
-
-
-.active{
-  color: blue;
-}
-.not-active{
-  color: red;
-}
-
-
-.welcome-message{
- border: 1px solid blue;
 }

@@ -1,0 +1,8 @@
+header{
+    background-color: rgb(105, 12, 12);
+    padding: 1rem;
+    color: white;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
