@@ -2,11 +2,10 @@
   I'm Card
   <ng-content select=".header"></ng-content>
 
-  <h3 #userNameContainer>{{ user.name }}</h3>
+  <h3 #userNameContainer>{{ userNameInput() }}</h3>
   <p>
-    {{ user.bio }}
+    {{ bioInput() }}
   </p>
   <button (click)="onBtnClick()">Click Here</button>
   <ng-content select="button"></ng-content>
 </div>
-

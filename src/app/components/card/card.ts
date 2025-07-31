@@ -5,7 +5,11 @@ import {
   ElementRef,
   EventEmitter,
   inject,
+  input,
   Input,
+  OnDestroy,
+  OnInit,
+  output,
   Output,
   QueryList,
   ViewChild,
@@ -19,28 +23,67 @@ import { UserInterface, UserService } from '../../services/user-service';
   templateUrl: './card.html',
   styleUrl: './card.css',
 })
-export class Card {
+export class Card implements OnInit, OnDestroy {
+  public counter: number = 0;
+  private intervalId: any;
 
-  @Input({required:true}) userNameInput: string = 'No User Name Provided';
+  // @Input({ required: true }) userNameInput: string = 'No User Name Provided';
+  // @Input() bioInput: string = 'No Bio';
+  // @Output() onUserRemoved = new EventEmitter();
 
-  @Input() bioInput:string="No Bio"
+  // Input Signal
+  userNameInput = input.required<string>();
+  bioInput = input<string>('No Bio');
+  // Output Signal
+  onUserRemoved = output<string>();
 
-  @Output() onUserRemoved = new EventEmitter();
+  @ViewChild('userNameContainer') userNameContainer!: ElementRef;
 
-  // Ouput to App => User Removed
-
-  // removeCard():void{
-  //   alert('Removed!')
-  //   this.onUserRemoved.emit(this.userName)
-  // }
-
-  // @ViewChild('userNameContainer') userNameContainer21!: ElementRef;
-
-  // @ViewChildren('items') items!: QueryList<ElementRef>;
-
-  removeUser(): void {
-    this.onUserRemoved.emit(true);
+  constructor() {
+    console.log('Constructor..');
   }
 
-  // itemsArr=[1,2,3]
+  ngOnChanges(): void {
+    // Works only when there's INPUT
+    console.log('On Changes');
+    // Handle Input Change
+    // alert("User Name")
+  }
+
+  ngOnInit(): void {
+    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
+    //Add 'implements OnInit' to the class.
+    // Api Call
+    console.log('On Init');
+
+    this.intervalId = setInterval(() => {
+      this.counter++;
+      console.log(this.counter);
+    }, 1000);
+  }
+
+  ngAfterViewInit(): void {
+    //Called after ngAfterContentInit when the component's view has been initialized. Applies to components only.
+    //Add 'implements AfterViewInit' to the class.
+    console.log('After View Init');
+    console.log(this.userNameContainer);
+  }
+
+  ngOnDestroy(): void {
+    //Called once, before the instance is destroyed.
+    //Add 'implements OnDestroy' to the class.
+    console.log('On Destory');
+    if (this.intervalId) {
+      clearInterval(this.intervalId);
+    }
+    // Intervals
+    // Api Call
+    // Async
+    // Obersavables Sub
+  }
+
+  onBtnClick(): void {
+    console.log(this.userNameContainer);
+    this.onUserRemoved.emit(this.userNameInput());
+  }
 }

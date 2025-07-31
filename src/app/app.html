@@ -3,17 +3,20 @@
 <!-- App => Parent
 
 Card => Child  -->
-<app-header></app-header>
+<!-- <app-header></app-header>
 
 @if(userService.isLoggedIn){
-
-    <!-- <app-card [name]="asd" [bio]="asd" (onRemove)="test()"> </app-card> -->
+<app-card [userNameInput]="userName" [bioInput]="bio"> </app-card>
 }
 
-@for (item of userService.users; track $index) {
-        <app-card > </app-card>
 
+
+<br />
+<br /> -->
+<!-- <app-counter></app-counter> -->
+
+
+<app-header></app-header>
+@if(userService.isLoggedIn){
+<app-card [userNameInput]="userName" [bioInput]="bio"> </app-card>
 }
-
-<br />
-<br />

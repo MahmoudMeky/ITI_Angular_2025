@@ -5,4 +5,9 @@
   @if(!userService.isLoggedIn){
   <app-login-btn></app-login-btn>
   }
+  @else {
+    <button (click)="logOut()">Log Out</button>
+
+  }
+
 </header>
