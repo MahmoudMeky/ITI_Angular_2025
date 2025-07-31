@@ -4,20 +4,20 @@ import { Injectable } from '@angular/core';
   providedIn: 'root',
 })
 export class UserService {
-  user: UserInterface = {
-    id: 1,
-    name: 'Mohamed',
-    bio: 'Bio from Service',
-  };
+  isLoggedIn: boolean = false;
 
-  setUserName(newName: string): void {
-    this.user.name = newName;
+  users = [
+    { id: 1, name: 'Ahmed' },
+    { id: 2, name: 'Sara' },
+    { id: 3, name: 'Sameh' },
+    { id: 4, name: 'Amina' },
+    { id: 5, name: 'Saad' },
+    { id: 6, name: 'Ehab' },
+  ];
+
+  getUserById(id: number) {
+    return this.users.find((el) => el.id == id);
   }
-
-
-  isLoggedIn:boolean=false;
-  users=[{},{},{}]
-
 }
 
 export interface UserInterface {

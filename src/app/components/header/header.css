@@ -1,8 +1,14 @@
 header{
-    background-color: rgb(105, 12, 12);
+    background-color: rgb(175, 175, 175);
     padding: 1rem;
-    color: white;
+    color: rgb(0, 0, 0);
     margin-bottom: 1rem;
     display: flex;
-    justify-content: space-between;
+    /* justify-content: space-between; */ 
+    gap: 30px;
+    font-weight: bold;
+}
+
+.link-active{
+    color: green;
 }

@@ -12,6 +12,6 @@ export class LoginBtn {
   userService=inject(UserService)
   login():void{
     alert("Login");
-    this.userService.isLoggedIn=true;
+    // this.userService.isLoggedIn=true;
   }
 }
