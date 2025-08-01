@@ -1,5 +1,5 @@
 <section style="display: flex; flex-direction: column; gap: 5px">
-  @for (user of  userService.users(); track $index) {
+  @for (user of userService.users(); track $index) {
   <div>
     <!-- <span>{{ user.id }} </span> -->
     <span>{{ user.name }} </span>
@@ -13,4 +13,11 @@
 <br />
 <br />
 
-<button (click)="addUserHandler()">Add User</button>
+<form>
+  <label>Name</label>
+  <input type="text" #name /><br>
+  <label>Email</label>
+  <input type="text" #email />
+</form>
+
+<button (click)="addUserHandler(name.value, email.value)">Add User</button>

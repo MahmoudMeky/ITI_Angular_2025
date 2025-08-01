@@ -37,11 +37,16 @@ export class ApiCall {
     //   .then((val) => console.log(val));
   }
 
-  addUserHandler(): void {
+  addUserHandler(name:string,email:string): void {
+    if(!name ||!email){
+      console.log("No Data Entered!")
+      return
+    }
+
     const user: UserInterface = {
       // id: 3,
-      email: 'HH@mm.com',
-      name: 'Manal2',
+      email: email,
+      name:name,
     };
     console.log('Add User');
     this.userService.addUser(user).subscribe(response=>{
