@@ -15,7 +15,7 @@ export class Profile {
 
   ngOnInit(): void {
     const profileId = this.activatedRotue.snapshot.params['profileId'];
-    this.user = this.userService.getUserById(profileId);
+    // this.user = this.userService.getUserById(profileId);
 
 
     // setTimeout(() => {

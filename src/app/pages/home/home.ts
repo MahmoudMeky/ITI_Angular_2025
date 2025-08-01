@@ -10,9 +10,9 @@ import { UserService } from '../../services/user-service';
   styleUrl: './home.css',
 })
 export class Home {
-  users;
+  // users;
 
   constructor(private userService: UserService) {
-    this.users = this.userService.users;
+    // this.users = this.userService.users;
   }
 }
