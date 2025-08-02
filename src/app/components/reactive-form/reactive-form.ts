@@ -1,3 +1,4 @@
+import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import {
   FormBuilder,
@@ -7,6 +8,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { debounceTime, Subscription } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-reactive-form',
@@ -19,7 +21,10 @@ export class ReactiveForm {
   subscriptions: Subscription[] = [];
   myForm!: FormGroup;
   phoneAdded: boolean = false;
-  constructor(private formBuilder: FormBuilder) {
+  constructor(
+    private formBuilder: FormBuilder,
+    private httpClient: HttpClient
+  ) {
     this.myForm = this.formBuilder.group({
       fullName: ['', [Validators.minLength(5), Validators.required]],
       email: ['', [Validators.required, Validators.email]],
@@ -41,7 +46,6 @@ export class ReactiveForm {
     //     window.localStorage.setItem('myFormValue', formValue);
     //   });
     // this.subscriptions.push(sub);
-
     // const formValueParsed = JSON.parse(
     //   window.localStorage.getItem('myFormValue') ?? ''
     // );
@@ -62,16 +66,21 @@ export class ReactiveForm {
   // });
 
   submit(): void {
-    if (this.myForm.invalid) {
-      alert('Form Invalid');
-      return;
-    }
-    console.log(this.myForm.value);
-
-    this.myForm.reset(); // Removed From UI
-    // if (this.subscription) {
-    //   this.subscription.unsubscribe();
+    // if (this.myForm.invalid) {
+    //   alert('Form Invalid');
+    //   return;
     // }
+    // console.log(this.myForm.value);
+    // console.log(this.myForm.value);
+
+    let endPoint = environment.endPoint;
+    console.log(endPoint)
+    // this.httpClient.post(endPoint, this.myForm.value).subscribe();
+
+    // this.myForm.reset(); // Removed From UI
+    // // if (this.subscription) {
+    // //   this.subscription.unsubscribe();
+    // // }
   }
 
   get fullNameControl() {
