@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoginBtn } from './login-btn';
+import { TemplateDriven } from './template-driven';
 
-describe('LoginBtn', () => {
-  let component: LoginBtn;
-  let fixture: ComponentFixture<LoginBtn>;
+describe('TemplateDriven', () => {
+  let component: TemplateDriven;
+  let fixture: ComponentFixture<TemplateDriven>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoginBtn]
+      imports: [TemplateDriven]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LoginBtn);
+    fixture = TestBed.createComponent(TemplateDriven);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
